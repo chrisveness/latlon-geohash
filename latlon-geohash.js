@@ -183,8 +183,8 @@ class Geohash {
         geohash = geohash.toLowerCase();
         direction = direction.toLowerCase();
 
-        if (geohash.length == 0) throw new Error('Invalid geohash');
-        if ('nsew'.indexOf(direction) == -1) throw new Error('Invalid direction');
+        if (!geohash || [ ...geohash ].some(ch => !base32.includes(ch))) throw new Error('Invalid geohash');
+        if (direction.length != 1 || !'nsew'.includes(direction)) throw new Error('Invalid direction');
 
         const neighbour = {
             n: [ 'p0r21436x8zb9dcf5h7kjnmqesgutwvy', 'bc01fg45238967deuvhjyznpkmstqrwx' ],
