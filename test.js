@@ -18,6 +18,15 @@ describe('latlon-geohash', function() {
     it('encodes Curitiba',    function() { Geohash.encode(-25.38262, -49.26561, 8).should.equal('6gkzwgjz'); });
     it('decodes Curitiba',    function() { Geohash.decode('6gkzwgjz').should.deep.equal({ lat: -25.38262, lon: -49.26561 }); });
     it('fetches neighbours',  function() { Geohash.neighbours('ezzz').should.deep.equal({ n:'gbpb', ne:'u000', e:'spbp', se:'spbn', s:'ezzy', sw:'ezzw', w:'ezzx', nw:'gbp8' }); });
+    it('rejects invalid geohashes before finding neighbours', function() {
+        (() => Geohash.adjacent('ezza', 'n')).should.throw('Invalid geohash');
+        (() => Geohash.adjacent('a00', 'e')).should.throw('Invalid geohash');
+    });
+    it('accepts a single cardinal direction only', function() {
+        (() => Geohash.adjacent('ezzz', '')).should.throw('Invalid direction');
+        (() => Geohash.adjacent('ezzz', 'se')).should.throw('Invalid direction');
+        Geohash.adjacent('EZZZ', 'N').should.equal('gbpb');
+    });
     it('matches geohash.org', function() { Geohash.encode(37.25, 123.75, 12).should.equal('wy85bj0hbp21'); }); // (also PostGIS; thx Jussi Nieminen)
 
 });
